@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Billions Human vs. AI Quiz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0095ff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: #0046ff;
+            border: 1px solid #333333;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header {
+            margin-bottom: 30px;
+        }
+
+        .title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #ffffff;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #ffffff;
+            border-radius: 4px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #00ff88;
+            border-radius: 4px;
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+
+        .question-container {
+            margin-bottom: 30px;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .question {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 30px;
+            line-height: 1.4;
+        }
+
+        .answer-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .answer-btn {
+            padding: 20px;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        .answer-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .human-btn:hover {
+            background: linear-gradient(135deg, #00ff88, #00d4aa);
+            box-shadow: 0 12px 25px rgba(0, 255, 136, 0.3);
+        }
+
+        .ai-btn:hover {
+            background: linear-gradient(135deg, #ffffff, #f0f0f0);
+            box-shadow: 0 12px 25px rgba(255, 255, 255, 0.3);
+        }
+
+        .human-btn {
+            background: #00ff88;
+            color: #000000;
+            border: 1px solid #00ff88;
+        }
+
+        .ai-btn {
+            background: #ffffff;
+            color: #0046ff;
+            border: 1px solid #ffffff;
+        }
+
+        .answer-btn:active {
+            transform: translateY(0);
+        }
+
+        .score-display {
+            display: none;
+            animation: bounceIn 0.8s ease-out;
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes slideInUp {
+            from { 
+                opacity: 0; 
+                transform: translateY(30px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+
+        .score-screen-animation {
+            animation: slideInUp 0.8s ease-out;
+        }
+
+        .level-badge {
+            animation: slideInUp 1s ease-out 0.3s both, badgeGlow 2s ease-in-out infinite alternate;
+        }
+
+        .score-result {
+            animation: slideInUp 1s ease-out 0.1s both;
+        }
+
+        .score-message {
+            animation: slideInUp 1s ease-out 0.5s both;
+        }
+
+        .score-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 20px;
+        }
+
+        .score-result {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #00ff88;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .level-badge {
+            display: inline-block;
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            animation: badgeGlow 2s ease-in-out infinite alternate;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .level-rookie {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: #ffffff;
+        }
+
+        .level-trainee {
+            background: linear-gradient(135deg, #feca57, #ff9ff3);
+            color: #000000;
+        }
+
+        .level-pro {
+            background: linear-gradient(135deg, #48dbfb, #0abde3);
+            color: #ffffff;
+        }
+
+        .level-ally {
+            background: linear-gradient(135deg, #ff9ff3, #f368e0);
+            color: #ffffff;
+        }
+
+        .level-legendary {
+            background: linear-gradient(135deg, #00ff88, #00d4aa);
+            color: #000000;
+            animation: legendaryGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes badgeGlow {
+            0% { box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3); }
+            100% { box-shadow: 0 8px 35px rgba(0, 0, 0, 0.5); }
+        }
+
+        @keyframes legendaryGlow {
+            0% { box-shadow: 0 8px 25px rgba(0, 255, 136, 0.4); }
+            100% { box-shadow: 0 8px 40px rgba(0, 255, 136, 0.7); }
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .score-message {
+            font-size: 1.2rem;
+            color: #ffffff;
+            margin-bottom: 30px;
+            line-height: 1.5;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .share-btn {
+            background: linear-gradient(135deg, #00ff88, #00d4aa);
+            color: #000000;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0, 255, 136, 0.3);
+        }
+
+        .share-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 255, 136, 0.5);
+            background: linear-gradient(135deg, #00d4aa, #00ff88);
+        }
+
+        .restart-btn {
+            background: #ffffff;
+            color: #0046ff;
+            border: 1px solid #ffffff;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        .restart-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+            background: #f0f0f0;
+        }
+
+        .start-screen {
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .start-btn {
+            background: linear-gradient(135deg, #00ff88, #00d4aa);
+            color: #000000;
+            border: none;
+            padding: 20px 40px;
+            border-radius: 25px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            box-shadow: 0 6px 20px rgba(0, 255, 136, 0.4);
+        }
+
+        .start-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(0, 255, 136, 0.6);
+            background: linear-gradient(135deg, #00d4aa, #00ff88);
+        }
+
+        .question-counter {
+            color: #ffffff;
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+
+        .navigation-buttons {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .back-btn {
+            background: #ffffff;
+            color: #0046ff;
+            border: 1px solid #ffffff;
+            padding: 12px 24px;
+            border-radius: 20px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+            background: #f0f0f0;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+                margin: 10px;
+            }
+            
+            .title {
+                font-size: 2rem;
+            }
+            
+            .question {
+                font-size: 1.2rem;
+            }
+            
+            .answer-buttons {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .answer-btn {
+                padding: 18px;
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Start Screen -->
+        <div id="startScreen" class="start-screen">
+            <div class="header">
+                <h1 class="title">Billions Network Human vs AI Test</h1>
+                <p class="subtitle">Let's see how much you can differentiate between an AI and a human</p>
+            </div>
+            <p style="color: #ffffff; margin-bottom: 30px; line-height: 1.6;">
+                Inspired by the Billions Network mission of trust and human/AI verification. 
+                Can you spot the difference?
+            </p>
+            <button class="start-btn" onclick="startQuiz()">Start Quiz</button>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quizScreen" style="display: none;">
+            <div class="header">
+                <h1 class="title">Billions Network Human vs AI Test</h1>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressBar"></div>
+                </div>
+                <div class="question-counter" id="questionCounter"></div>
+            </div>
+            
+            <div class="question-container">
+                <div class="question" id="questionText"></div>
+                <div class="answer-buttons">
+                    <button class="answer-btn human-btn" onclick="answerQuestion('human')">Human</button>
+                    <button class="answer-btn ai-btn" onclick="answerQuestion('ai')">AI</button>
+                </div>
+                <div class="navigation-buttons">
+                    <button class="back-btn" onclick="goBack()" id="backBtn" style="display: none;">← Back</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Score Screen -->
+        <div id="scoreScreen" class="score-display score-screen-animation">
+            <div class="header">
+                <h1 class="title">Quiz Complete!</h1>
+            </div>
+            
+            <div class="score-result" id="scoreResult"></div>
+            <div class="level-badge" id="levelBadge"></div>
+            <div class="score-message" id="scoreMessage"></div>
+            
+            <button class="share-btn" onclick="shareScore()">Share on X</button>
+            <br>
+            <button class="restart-btn" onclick="restartQuiz()">Take Quiz Again</button>
+        </div>
+    </div>
+
+    <script>
+        // Quiz questions array - 30 unique questions
+        const questions = [
+            { text: "Can experience déjà vu and false memories", answer: "human" },
+            { text: "Can analyze millions of documents in seconds", answer: "ai" },
+            { text: "Needs to eat, sleep, and use the bathroom", answer: "human" },
+            { text: "Can feel genuine love and heartbreak", answer: "human" },
+            { text: "Makes decisions based purely on data and logic", answer: "ai" },
+            { text: "Learns from mistakes and personal experiences", answer: "human" },
+            { text: "Can access the entire internet instantly", answer: "ai" },
+            { text: "Gets tired and makes errors when overworked", answer: "human" },
+            { text: "Can solve complex math problems in milliseconds", answer: "ai" },
+            { text: "Has childhood memories and nostalgia", answer: "human" },
+            { text: "Can be turned on and off like a light switch", answer: "ai" },
+            { text: "Makes decisions based on gut feelings and intuition", answer: "human" },
+            { text: "Can spot patterns in massive amounts of data", answer: "ai" },
+            { text: "Gets nervous and anxious before important events", answer: "human" },
+            { text: "Never needs to rest or take breaks", answer: "ai" },
+            { text: "Can appreciate art and find it emotionally moving", answer: "human" },
+            { text: "Can work on multiple tasks simultaneously without getting distracted", answer: "ai" },
+            { text: "Has personal tastes and preferences for food, music, and style", answer: "human" },
+            { text: "Always follows instructions exactly as given", answer: "ai" },
+            { text: "Gets excited about upcoming events and experiences", answer: "human" },
+            { text: "Can speak and understand hundreds of languages perfectly", answer: "ai" },
+            { text: "Has dreams, hopes, and aspirations for the future", answer: "human" },
+            { text: "Can be copied and distributed to thousands of devices instantly", answer: "ai" },
+            { text: "Feels physical pain and emotional suffering", answer: "human" },
+            { text: "Can calculate probabilities and statistics instantly", answer: "ai" },
+            { text: "Develops a unique sense of humor and personality", answer: "human" },
+            { text: "Can be upgraded with new skills and capabilities overnight", answer: "ai" },
+            { text: "Grows older and experiences the passage of time", answer: "human" },
+            { text: "Can access any information from anywhere in the world", answer: "ai" }
+        ];
+
+        let currentQuestionIndex = 0;
+        let selectedQuestions = [];
+        let score = 0;
+        let currentQuestionNumber = 1;
+        let answerHistory = [];
+        let canGoBack = false;
+
+        // Start the quiz
+        function startQuiz() {
+            // Randomly select 10 questions
+            selectedQuestions = getRandomQuestions(questions, 10);
+            currentQuestionIndex = 0;
+            score = 0;
+            currentQuestionNumber = 1;
+            answerHistory = [];
+            canGoBack = false;
+            
+            document.getElementById('startScreen').style.display = 'none';
+            document.getElementById('quizScreen').style.display = 'block';
+            document.getElementById('scoreScreen').style.display = 'none';
+            
+            showQuestion();
+        }
+
+        // Get random questions without repetition
+        function getRandomQuestions(questionsArray, count) {
+            const shuffled = [...questionsArray].sort(() => 0.5 - Math.random());
+            return shuffled.slice(0, count);
+        }
+
+        // Display current question
+        function showQuestion() {
+            const question = selectedQuestions[currentQuestionIndex];
+            document.getElementById('questionText').textContent = question.text;
+            document.getElementById('questionCounter').textContent = `Question ${currentQuestionNumber} of 10`;
+            
+            // Update progress bar
+            const progress = (currentQuestionIndex / selectedQuestions.length) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+            
+            // Show/hide back button
+            const backBtn = document.getElementById('backBtn');
+            if (currentQuestionIndex > 0) {
+                backBtn.style.display = 'inline-block';
+                canGoBack = true;
+            } else {
+                backBtn.style.display = 'none';
+                canGoBack = false;
+            }
+        }
+
+        // Handle answer selection
+        function answerQuestion(selectedAnswer) {
+            const question = selectedQuestions[currentQuestionIndex];
+            const isCorrect = selectedAnswer === question.answer;
+            
+            // Store answer in history
+            answerHistory[currentQuestionIndex] = {
+                question: question.text,
+                selectedAnswer: selectedAnswer,
+                correctAnswer: question.answer,
+                isCorrect: isCorrect
+            };
+            
+            if (isCorrect) {
+                score++;
+            }
+            
+            currentQuestionIndex++;
+            currentQuestionNumber++;
+            
+            if (currentQuestionIndex < selectedQuestions.length) {
+                // Show next question
+                setTimeout(() => {
+                    showQuestion();
+                }, 300);
+            } else {
+                // Quiz complete
+                setTimeout(() => {
+                    showScore();
+                }, 300);
+            }
+        }
+
+        // Display final score
+        function showScore() {
+            document.getElementById('quizScreen').style.display = 'none';
+            document.getElementById('scoreScreen').style.display = 'block';
+            
+            document.getElementById('scoreResult').textContent = `${score}/10`;
+            
+            // Determine level and badge
+            let level, levelClass, message;
+            
+            if (score >= 9) {
+                level = "Trust Legendary";
+                levelClass = "level-legendary";
+                message = "Trust Legendary! You're a Billions superstar! 🏆✨";
+                createConfetti(); // Special confetti for legendary score
+            } else if (score >= 7) {
+                level = "AI Ally";
+                levelClass = "level-ally";
+                message = "AI Ally! You're building trust in the digital age! 🌟🤝";
+            } else if (score >= 5) {
+                level = "Privacy Pro";
+                levelClass = "level-pro";
+                message = "Privacy Pro! You're navigating the human-AI landscape expertly! 📚🔒";
+            } else if (score >= 3) {
+                level = "Trust Trainee";
+                levelClass = "level-trainee";
+                message = "Trust Trainee! Keep practicing, you're on the right track! 🔍📖";
+            } else {
+                level = "Rookie Viber";
+                levelClass = "level-rookie";
+                message = "Rookie Viber! Every expert was once a beginner. Keep learning! 💪🎯";
+            }
+            
+            // Update level badge
+            const levelBadge = document.getElementById('levelBadge');
+            levelBadge.textContent = level;
+            levelBadge.className = `level-badge ${levelClass}`;
+            
+            document.getElementById('scoreMessage').textContent = message;
+        }
+
+        // Create confetti effect for legendary scores
+        function createConfetti() {
+            const colors = ['#00ff88', '#00d4aa', '#ffffff', '#ff9ff3', '#48dbfb'];
+            const confettiCount = 50;
+            
+            for (let i = 0; i < confettiCount; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.style.position = 'fixed';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.top = '-10px';
+                    confetti.style.width = '10px';
+                    confetti.style.height = '10px';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.borderRadius = '50%';
+                    confetti.style.pointerEvents = 'none';
+                    confetti.style.zIndex = '1000';
+                    confetti.style.animation = `fall ${Math.random() * 3 + 2}s linear forwards`;
+                    
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, 5000);
+                }, i * 100);
+            }
+        }
+
+        // Share score on X (Twitter)
+        function shareScore() {
+            // Get the current level for sharing
+            const levelBadge = document.getElementById('levelBadge');
+            const level = levelBadge.textContent;
+            
+            const text = `I scored ${score}/10 as a ${level} on the Billions Human vs. AI Quiz! #BillionsNetwork`;
+            const url = encodeURIComponent(window.location.href);
+            const shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${url}`;
+            window.open(shareUrl, '_blank');
+        }
+
+        // Go back to previous question
+        function goBack() {
+            if (canGoBack && currentQuestionIndex > 0) {
+                // Remove the last answer from score if it was correct
+                const lastAnswer = answerHistory[currentQuestionIndex - 1];
+                if (lastAnswer && lastAnswer.isCorrect) {
+                    score--;
+                }
+                
+                // Go back to previous question
+                currentQuestionIndex--;
+                currentQuestionNumber--;
+                
+                // Remove the last answer from history
+                answerHistory.pop();
+                
+                // Show the previous question
+                showQuestion();
+            }
+        }
+
+        // Restart quiz
+        function restartQuiz() {
+            document.getElementById('startScreen').style.display = 'block';
+            document.getElementById('quizScreen').style.display = 'none';
+            document.getElementById('scoreScreen').style.display = 'none';
+        }
+
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            // App is ready
+        });
+    </script>
+</body>
+</html>
